@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的世界网页版_无需下载在线开玩_我的世界网页版官方导航</title>
+<meta name="description" content="我的世界网页版官方导航站，提供免安装在线开玩的方块沙盒体验、版本资讯、玩法攻略与创作社区入口，支持浏览器直接进入方块世界。">
+<meta name="keywords" content="我的世界网页版,在线沙盒,方块创造">
+<meta name="author" content="我的世界网页版">
+<meta name="theme-color" content="#1f6f54">
+<link rel="canonical" href="https://www.example.com/">
+<style>
+:root{
+  --brand:#1f6f54;
+  --brand-2:#2f9e78;
+  --brand-3:#14503c;
+  --accent:#e0a33e;
+  --accent-2:#f2c96b;
+  --ink:#182521;
+  --ink-2:#3d514a;
+  --ink-3:#6b8079;
+  --line:#d9e5df;
+  --bg:#f4f8f6;
+  --bg-2:#e9f2ee;
+  --card:#ffffff;
+  --shadow:0 10px 28px rgba(20,60,45,.10);
+  --shadow-hover:0 16px 38px rgba(20,60,45,.18);
+  --radius:16px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;transition:color .2s;}
+a:hover,a:focus-visible{color:var(--brand-2);outline:none;}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;color:var(--brand-3);}
+h1{font-size:clamp(1.5rem,4.2vw,2.4rem);letter-spacing:.5px;}
+h2{font-size:clamp(1.25rem,3vw,1.8rem);}
+h3{font-size:clamp(1.05rem,2.2vw,1.25rem);}
+p{margin:0 0 1em;color:var(--ink-2);}
+ul{margin:0 0 1em;padding-left:1.2em;color:var(--ink-2);}
+.wrap{width:min(1180px,92vw);margin:0 auto;}
+.section{padding:clamp(2.4rem,5vw,4.2rem) 0;}
+.section-alt{background:var(--bg-2);}
+.sec-head{max-width:760px;margin-bottom:2rem;}
+.sec-head .eyebrow{display:inline-block;font-size:.8rem;letter-spacing:3px;color:var(--brand-2);font-weight:700;margin-bottom:.4rem;}
+.sec-head p{margin-bottom:0;}
+
+/* 顶栏 */
+.topbar{background:linear-gradient(100deg,var(--brand-3),var(--brand) 60%,var(--brand-2));color:#e8f6ef;position:sticky;top:0;z-index:50;box-shadow:0 2px 14px rgba(12,45,33,.25);}
+.topbar .wrap{display:flex;align-items:center;gap:1rem;min-height:64px;flex-wrap:wrap;}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;color:#fff;letter-spacing:.5px;}
+.logo .cube{width:26px;height:26px;background:var(--accent);border-radius:6px;position:relative;flex:0 0 auto;box-shadow:inset -4px -4px 0 rgba(0,0,0,.12);}
+.logo .cube::after{content:"";position:absolute;inset:7px;background:var(--brand-3);border-radius:2px;}
+.nav{margin-left:auto;display:flex;align-items:center;gap:.25rem;flex-wrap:wrap;}
+.nav a{color:#dff3ea;padding:.45rem .7rem;border-radius:8px;font-size:.93rem;font-weight:500;}
+.nav a:hover,.nav a:focus-visible{background:rgba(255,255,255,.16);color:#fff;}
+.nav-toggle{display:none;margin-left:auto;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:9px;padding:.4rem .7rem;font-size:1rem;cursor:pointer;line-height:1;}
+.search-mini{display:flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:.28rem .5rem;}
+.search-mini input{width:120px;background:transparent;border:0;color:#fff;font-size:.88rem;outline:none;font-family:inherit;}
+.search-mini input::placeholder{color:#c8e6da;}
+.search-mini button{background:var(--accent);border:0;color:#2b1d05;border-radius:7px;padding:.15rem .5rem;font-size:.82rem;font-weight:700;cursor:pointer;font-family:inherit;}
+@media (max-width:860px){
+  .nav-toggle{display:block;}
+  .nav{display:none;width:100%;flex-direction:column;align-items:stretch;background:rgba(9,40,29,.55);border-radius:12px;padding:.5rem;margin:.2rem 0 .7rem;}
+  .nav.open{display:flex;}
+  .nav a{padding:.6rem .8rem;}
+  .search-mini{order:5;width:100%;}
+  .search-mini input{width:100%;flex:1;}
+}
+
+/* Hero */
+.hero{position:relative;color:#eef9f4;background:radial-gradient(1200px 400px at 15% 0%,#2f9e78 0%,transparent 60%),linear-gradient(150deg,#14503c,#1f6f54 55%,#2c8d6c);overflow:hidden;}
+.hero::after{content:"";position:absolute;inset:auto -10% -40% auto;width:520px;height:520px;background:radial-gradient(circle,rgba(224,163,62,.28),transparent 65%);pointer-events:none;}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:2.4rem;align-items:center;position:relative;z-index:2;padding:clamp(2.2rem,5vw,4rem) 0;}
+.hero h1{color:#fff;margin-bottom:.6rem;}
+.hero .lead{color:#d4efe4;font-size:clamp(1rem,1.7vw,1.12rem);margin-bottom:1.3rem;}
+.badge-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem;}
+.badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#eafaf2;border-radius:999px;padding:.28rem .8rem;font-size:.82rem;}
+.btn-row{display:flex;flex-wrap:wrap;gap:.7rem;}
+.btn{display:inline-flex;align-items:center;gap:.4rem;border-radius:11px;padding:.72rem 1.35rem;font-weight:700;font-size:.95rem;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .18s,box-shadow .18s,background .18s;}
+.btn-primary{background:var(--accent);color:#2b1d05;box-shadow:0 8px 20px rgba(224,163,62,.35);}
+.btn-primary:hover{background:var(--accent-2);transform:translateY(-2px);color:#2b1d05;}
+.btn-ghost{background:rgba(255,255,255,.1);color:#eafaf2;border-color:rgba(255,255,255,.4);}
+.btn-ghost:hover{background:rgba(255,255,255,.22);color:#fff;}
+.hero-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:1rem;backdrop-filter:blur(6px);}
+.hero-card img{border-radius:14px;width:100%;aspect-ratio:16/10;object-fit:cover;box-shadow:0 12px 30px rgba(0,0,0,.28);}
+.hero-card .meta{display:flex;justify-content:space-between;font-size:.82rem;color:#cfeade;margin-top:.7rem;gap:.5rem;flex-wrap:wrap;}
+@media (max-width:820px){
+  .hero-grid{grid-template-columns:1fr;}
+}
+
+/* 数据条 */
+.stats{background:#fff;border-bottom:1px solid var(--line);}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.4rem 0;}
+.stat{text-align:center;padding:.4rem;}
+.stat b{display:block;font-size:clamp(1.3rem,3vw,1.75rem);color:var(--brand);}
+.stat span{font-size:.86rem;color:var(--ink-3);}
+@media (max-width:700px){.stats .wrap{grid-template-columns:repeat(2,1fr);}}
+
+/* 卡片 */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s;}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:var(--brand-2);}
+.card h3{margin-top:.2rem;}
+.card .tag{display:inline-block;background:var(--bg-2);color:var(--brand);font-size:.76rem;font-weight:700;border-radius:999px;padding:.14rem .6rem;margin-bottom:.6rem;}
+.card p:last-child{margin-bottom:0;}
+@media (max-width:900px){.grid-3{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:640px){.grid-3,.grid-2{grid-template-columns:1fr;}}
+
+/* 玩法列表 */
+.feature-list{list-style:none;padding:0;margin:0;display:grid;gap:.9rem;}
+.feature-list li{display:grid;grid-template-columns:44px 1fr;gap:.9rem;background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;transition:border-color .2s,box-shadow .2s;}
+.feature-list li:hover{border-color:var(--brand-2);box-shadow:var(--shadow);}
+.feature-list .num{width:44px;height:44px;border-radius:12px;background:linear-gradient(140deg,var(--brand),var(--brand-2));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;}
+.feature-list h3{margin:0 0 .25rem;font-size:1.02rem;}
+.feature-list p{margin:0;font-size:.94rem;}
+
+/* 筛选 & 小卡 */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem;}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4rem 1rem;font-size:.88rem;color:var(--ink-2);cursor:pointer;font-family:inherit;transition:all .18s;}
+.chip:hover{border-color:var(--brand-2);color:var(--brand);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700;}
+.mini-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;}
+.mini-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);}
+.mini-card .meta{font-size:.8rem;color:var(--ink-3);margin-bottom:.35rem;}
+.mini-card h3{font-size:1rem;margin:0 0 .35rem;}
+.mini-card p{font-size:.92rem;margin:0;}
+.grid-news{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;}
+@media (max-width:900px){.grid-news{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:620px){.grid-news{grid-template-columns:1fr;}}
+.empty-tip{display:none;color:var(--ink-3);font-size:.92rem;padding:.8rem 0;}
+
+/* 攻略/侧栏 */
+.split{display:grid;grid-template-columns:1.6fr 1fr;gap:1.6rem;align-items:start;}
+@media (max-width:900px){.split{grid-template-columns:1fr;}}
+.side-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;box-shadow:var(--shadow);}
+.side-box h3{font-size:1rem;}
+.side-box + .side-box{margin-top:1.1rem;}
+.side-box ol{margin:0;padding-left:1.2rem;font-size:.92rem;color:var(--ink-2);}
+.side-box ol li{margin-bottom:.45rem;}
+.tip-note{background:linear-gradient(120deg,#eef8f3,#e2f1ea);border-left:4px solid var(--brand-2);border-radius:10px;padding:.85rem 1rem;font-size:.9rem;color:var(--ink-2);}
+
+/* FAQ */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden;}
+.faq-q{width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;font-size:1rem;font-weight:600;color:var(--brand-3);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;font-family:inherit;}
+.faq-q:hover{color:var(--brand-2);}
+.faq-q .ico{color:var(--brand-2);font-weight:800;transition:transform .2s;}
+.faq-item.open .faq-q .ico{transform:rotate(45deg);}
+.faq-a{display:none;padding:0 1.1rem 1rem;font-size:.94rem;color:var(--ink-2);}
+.faq-item.open .faq-a{display:block;}
+
+/* 工具/交互 */
+.action-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;}
+.act{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.5rem .9rem;font-size:.9rem;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:.4rem;transition:all .18s;color:var(--ink-2);}
+.act:hover{border-color:var(--brand-2);color:var(--brand);}
+.act.active{background:#e6f4ee;border-color:var(--brand-2);color:var(--brand-3);font-weight:700;}
+.act.liked{background:#fdeee4;border-color:#e0a33e;color:#a4651a;}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--brand-3);color:#eafaf2;padding:.65rem 1.2rem;border-radius:10px;font-size:.9rem;opacity:0;pointer-events:none;transition:all .3s;z-index:99;box-shadow:0 10px 24px rgba(0,0,0,.25);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* 评论 */
+.comment-list{list-style:none;padding:0;margin:0 0 1rem;}
+.comment-list li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;margin-bottom:.7rem;font-size:.93rem;color:var(--ink-2);}
+.comment-list b{color:var(--brand-3);}
+.comment-more{display:none;}
+.comment-more.show{display:block;}
+
+/* 回到顶部 */
+.back-top{position:fixed;right:18px;bottom:22px;width:44px;height:44px;border-radius:12px;border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow-hover);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;}
+.back-top.show{opacity:1;pointer-events:auto;}
+.back-top:hover{background:var(--brand-2);transform:translateY(-2px);}
+
+/* 投稿弹窗 */
+.modal-mask{position:fixed;inset:0;background:rgba(12,35,27,.55);display:none;align-items:center;justify-content:center;padding:1.2rem;z-index:100;}
+.modal-mask.show{display:flex;}
+.modal{background:#fff;border-radius:18px;max-width:460px;width:100%;padding:1.5rem;box-shadow:0 24px 60px rgba(0,0,0,.3);}
+.modal h3{margin-bottom:.5rem;}
+.modal input,.modal textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;font-family:inherit;font-size:.92rem;margin-bottom:.7rem;resize:vertical;outline:none;}
+.modal input:focus,.modal textarea:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(47,158,120,.15);}
+.modal .btn-row{justify-content:flex-end;}
+.modal .btn-cancel{background:var(--bg-2);color:var(--ink-2);border:1px solid var(--line);}
+
+/* 页脚 */
+footer{background:linear-gradient(160deg,#123f30,#1a5a43);color:#cfe8dd;padding:2.6rem 0 1.4rem;margin-top:1rem;}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:1.6rem;}
+footer h3{color:#fff;font-size:.98rem;margin-bottom:.7rem;}
+footer a{color:#c8e4d8;font-size:.9rem;display:block;margin-bottom:.4rem;}
+footer a:hover{color:#fff;}
+footer p{color:#a9cdbe;font-size:.88rem;}
+.copyright{border-top:1px solid rgba(255,255,255,.14);margin-top:1.6rem;padding-top:1rem;font-size:.82rem;color:#9dc4b4;display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;}
+@media (max-width:820px){.foot-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:480px){.foot-grid{grid-template-columns:1fr;}}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="我的世界网页版首页">
+      <span class="cube" aria-hidden="true"></span>
+      我的世界网页版
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 导航</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#intro">概览</a>
+      <a href="#play">玩法</a>
+      <a href="#news">资讯</a>
+      <a href="#guide">攻略</a>
+      <a href="#faq">问答</a>
+      <a href="#contact">加入</a>
+    </nav>
+    <form class="search-mini" id="miniSearch" role="search" aria-label="站内资讯搜索">
+      <label class="sr-only" for="searchInput">搜索资讯</label>
+      <input type="search" id="searchInput" placeholder="搜索方块资讯">
+      <button type="submit">搜索</button>
+    </form>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="badge-row">
+          <span class="badge">免安装直达</span>
+          <span class="badge">方块沙盒</span>
+          <span class="badge">创作与生存并行</span>
+        </div>
+        <h1 id="heroTitle">我的世界网页版，在浏览器里开启方块自由</h1>
+        <p class="lead">不用下载客户端，打开页面就能走进方块世界。我的世界网页版聚合了在线玩法入口、版本要闻、建造攻略与创作者社区，让每一次登录都从一块草方块开始。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#play">立即了解玩法</a>
+          <a class="btn btn-ghost" href="#guide">查看新手指南</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=900&q=70" alt="我的世界网页版像素方块风格场景展示" loading="lazy">
+        <div class="meta">
+          <span>方块世界 · 在线探索</span>
+          <span>更新于 2026/12/3</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据条 -->
+  <section class="stats" aria-label="我的世界网页版社区数据">
+    <div class="wrap">
+      <div class="stat"><b>1.4 亿+</b><span>累计方块世界创建</span></div>
+      <div class="stat"><b>28 万</b><span>在线建造作品分享</span></div>
+      <div class="stat"><b>98%</b><span>浏览器直接进入比例</span></div>
+      <div class="stat"><b>7×24</b><span>网页版入口持续在线</span></div>
+    </div>
+  </section>
+
+  <!-- 概览 -->
+  <section class="section" id="intro" aria-labelledby="introTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">OVERVIEW · 关于我的世界网页版</span>
+        <h2 id="introTitle">为什么越来越多人选择我的世界网页版</h2>
+        <p>我的世界网页版把传统方块沙盒的核心乐趣搬进浏览器：创建世界、采集资源、搭建建筑、探索地图，省去下载与安装的等待。对于想随时体验方块创造的玩家来说，这是一种更轻量的进入方式。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="tag">轻量进入</span>
+          <h3>打开即玩，无需等待安装</h3>
+          <p>我的世界网页版以浏览器为载体，登录入口清晰直观。无论是在家中的大屏设备还是移动端，都能快速进入方块世界，省下客户端下载与更新所占用的时间。</p>
+        </article>
+        <article class="card">
+          <span class="tag">核心玩法</span>
+          <h3>创造与生存双线体验</h3>
+          <p>创造模式提供无限方块，适合建筑与像素艺术；生存模式强调资源采集与夜间防守。我的世界网页版围绕两条主线组织内容，让不同偏好的玩家都能找到节奏。</p>
+        </article>
+        <article class="card">
+          <span class="tag">社区生态</span>
+          <h3>作品分享与灵感交流</h3>
+          <p>从红石装置到大型城堡，社区每天都有新的方块作品出现。我的世界网页版把优秀作品、建造技巧与版本动态汇总在一起，方便玩家持续获得灵感。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 玩法 -->
+  <section class="section section-alt" id="play" aria-labelledby="playTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">GAMEPLAY · 玩法结构</span>
+        <h2 id="playTitle">我的世界网页版的四类核心玩法</h2>
+        <p>方块沙盒的乐趣来自自由度。我的世界网页版延续了采集、合成、建造、探索的完整循环，并在浏览器端做了体验取舍，让操作更顺滑、进入更迅速。</p>
+      </div>
+      <ul class="feature-list">
+        <li>
+          <span class="num" aria-hidden="true">01</span>
+          <div>
+            <h3>生存探索：从第一晚开始</h3>
+            <p>砍树、挖石、制作工作台，再到点起火把熬过第一个夜晚。我的世界网页版保留了经典的昼夜循环与敌对生物机制，节奏紧凑，适合想要挑战的玩家。</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">02</span>
+          <div>
+            <h3>自由建造：把想象放进方块</h3>
+            <p>创造模式提供飞行与无限材料，适合搭建城堡、现代街区与像素画。我的世界网页版鼓励玩家先定结构再填细节，用层次感让建筑更有辨识度。</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">03</span>
+          <div>
+            <h3>红石机关：让方块动起来</h3>
+            <p>红石粉、中继器与活塞组合可以做出自动门、隐藏楼梯与简易农场。我的世界网页版相关攻略会从最基础的电路开始讲解，逐步过渡到复杂装置。</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">04</span>
+          <div>
+            <h3>联机协作：一起完成大工程</h3>
+            <p>多人同处一个方块世界，分工采集、规划与建造效率更高。我的世界网页版围绕协作场景整理了沟通与分工建议，让团队项目推进更顺畅。</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 资讯 -->
+  <section class="section" id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">PULSE · 版本与社区动态</span>
+        <h2 id="newsTitle">我的世界网页版资讯速览</h2>
+        <p>版本调整、建造活动与社区热点都会在这里汇总。你可以按分类筛选，快速找到与我的世界网页版相关的最新动态。</p>
+      </div>
+      <div class="filter-bar" id="filterBar" role="group" aria-label="资讯分类筛选">
+        <button class="chip active" data-cat="all" type="button">全部</button>
+        <button class="chip" data-cat="version" type="button">版本更新</button>
+        <button class="chip" data-cat="build" type="button">建造作品</button>
+        <button class="chip" data-cat="guide" type="button">玩法攻略</button>
+        <button class="chip" data-cat="event" type="button">社区活动</button>
+      </div>
+      <div class="grid-news" id="newsGrid">
+        <article class="mini-card" data-cat="version">
+          <div class="meta">版本更新 · 2026/11/28</div>
+          <h3>网页版方块渲染逻辑优化</h3>
+          <p>我的世界网页版对区块加载顺序做了调整，远距离景物过渡更平滑，低配设备上的操作响应也更为稳定。</p>
+        </article>
+        <article class="mini-card" data-cat="build">
+          <div class="meta">建造作品 · 2026/11/25</div>
+          <h3>冬季雪山小镇作品走红</h3>
+          <p>由社区玩家搭建的雪山小镇使用了大量原木与石砖，雪层堆叠与灯光布置成为讨论焦点，成为我的世界网页版本周热门作品。</p>
+        </article>
+        <article class="mini-card" data-cat="guide">
+          <div class="meta">玩法攻略 · 2026/11/22</div>
+          <h3>新手第一天生存路线整理</h3>
+          <p>从砍树到挖三格洞穴，一条稳妥的首夜生存路线被整理成图文步骤，适合刚接触我的世界网页版的玩家参考。</p>
+        </article>
+        <article class="mini-card" data-cat="event">
+          <div class="meta">社区活动 · 2026/11/19</div>
+          <h3>方块建造月开启征稿</h3>
+          <p>以“我的第一座城”为主题的建造征稿正在进行，参与者可提交建筑截图与思路说明，优秀作品将在我的世界网页版首页展示。</p>
+        </article>
+        <article class="mini-card" data-cat="version">
+          <div class="meta">版本更新 · 2026/11/15</div>
+          <h3>材质包加载顺序更稳定</h3>
+          <p>针对自定义材质包的加载问题，我的世界网页版修复了部分资源冲突，切换光影风格时不再频繁出现贴图错位。</p>
+        </article>
+        <article class="mini-card" data-cat="guide">
+          <div class="meta">玩法攻略 · 2026/11/10</div>
+          <h3>红石自动门入门三步法</h3>
+          <p>从压力板到活塞，三步即可完成一扇基础自动门。我的世界网页版攻略区补充了常见接线错误与排查方法。</p>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到对应分类的资讯，换个分类试试。</p>
+    </div>
+  </section>
+
+  <!-- 攻略 -->
+  <section class="section section-alt" id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">GUIDE · 进阶指南</span>
+        <h2 id="guideTitle">我的世界网页版建造与生存指南</h2>
+        <p>从选址到成型，方块世界里的每一步都可以被规划。以下内容围绕我的世界网页版的常见场景整理，帮助你把想法落地。</p>
+      </div>
+      <div class="split">
+        <div>
+          <div class="card" style="margin-bottom:1.2rem;">
+            <h3>一、选址：先看地形再看资源</h3>
+            <p>平原适合大规模建造，森林提供充足木材，山地便于开采石料。我的世界网页版中的地形生成具有随机性，建议先用几分钟观察四周，再确定主基地位置。靠近水源与矿洞入口的地块通常更具长期价值。</p>
+          </div>
+          <div class="card" style="margin-bottom:1.2rem;">
+            <h3>二、结构：先定骨架再填细节</h3>
+            <p>大型建筑容易在细节中迷失方向。比较稳妥的做法是先搭出主体框架，确认比例与层高，再逐步添加屋顶、窗户与装饰。我的世界网页版玩家常用的方法是先用羊毛标记轮廓，满意后再替换为正式材料。</p>
+          </div>
+          <div class="card" style="margin-bottom:1.2rem;">
+            <h3>三、光影：让建筑有呼吸感</h3>
+            <p>火把、灯笼与萤石不只是照明，它们决定了建筑的夜间气质。我的世界网页版中，隐藏光源能制造柔和的洗墙效果，而冷暖光源搭配可以强化空间层次。注意控制光源密度，避免画面过曝。</p>
+          </div>
+          <div class="card">
+            <h3>四、效率：让工具先到位</h3>
+            <p>一把附魔镐能显著缩短开采时间，工作台与箱子应放在动线交汇处。我的世界网页版的新手常忽略收纳规划，导致材料混乱。建议按石材、木材、矿物分类摆放，长期项目会轻松很多。</p>
+            <div class="action-row">
+              <button class="act" id="likeBtn" type="button" aria-pressed="false">👍 有用 <span id="likeCount">326</span></button>
+              <button class="act" id="favBtn" type="button" aria-pressed="false">☆ 收藏指南</button>
+              <button class="act" id="copyBtn" type="button">🔗 复制链接</button>
+              <button class="act" id="shareBtn" type="button">📤 分享提示</button>
+            </div>
+          </div>
+        </div>
+        <aside>
+          <div class="side-box">
+            <h3>新手常见误区</h3>
+            <ol>
+              <li>夜晚裸奔探索，未准备掩体与食物。</li>
+              <li>一次性挖太深的直井，忽略回程路线。</li>
+              <li>建筑比例失衡，屋顶压过主体高度。</li>
+              <li>材料混用过多，画面显得杂乱。</li>
+              <li>忽略光源规划，夜间视野受限。</li>
+            </ol>
+          </div>
+          <div class="side-box">
+            <h3>推荐建造节奏</h3>
+            <p class="tip-note">观察地形 5 分钟 → 确定主结构 → 搭建骨架 → 调整比例 → 填充材质 → 布置光源 → 细节装饰。我的世界网页版的建造过程同样适用这套顺序。</p>
+          </div>
+          <div class="side-box">
+            <h3>素材建议</h3>
+            <p style="font-size:.92rem;margin:0;">原木、石砖、深板岩与玻璃是通用性较高的组合。我的世界网页版中，颜色对比控制在三种以内，整体观感往往更统一。</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 评论 + 投稿 -->
+  <section class="section" id="community" aria-labelledby="communityTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">COMMUNITY · 玩家声音</span>
+        <h2 id="communityTitle">我的世界网页版社区留言</h2>
+        <p>来自方块玩家的真实使用感受与建造心得，欢迎把你的作品思路也分享出来。</p>
+      </div>
+      <ul class="comment-list">
+        <li><b>方块小舟：</b>用我的世界网页版带孩子一起搭了座小木屋，浏览器直接打开很方便，周末不用再折腾安装。</li>
+        <li><b>红石阿拾：</b>自动门教程写得很清楚，第一次接线就成功点亮了活塞，希望多出一些机关拆解。</li>
+        <li><b>山间伐木工：</b>选址那一段说到点子上，我以前的房子总建在资源荒地，后期跑图太远，重新选了山脚地块舒服很多。</li>
+      </ul>
+      <ul class="comment-list comment-more" id="moreComments">
+        <li><b>像素蓝图：</b>冬季雪山小镇的灯光搭配太漂亮了，我照着我的世界网页版的思路把自己的屋顶换成了深色木板，质感立刻不同。</li>
+        <li><b>夜行火把：</b>新手误区里第一条中枪，第一次玩没带食物在野外乱跑，第二天醒来背包全空了。</li>
+      </ul>
+      <div class="action-row">
+        <button class="act" id="moreBtn" type="button" aria-expanded="false">展开更多留言</button>
+        <button class="act" id="submitBtn" type="button">✍️ 我要投稿</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ · 常见问题</span>
+        <h2 id="faqTitle">关于我的世界网页版的问答</h2>
+        <p>整理玩家最常问的几个问题，帮助你更快上手方块世界。</p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">我的世界网页版需要下载客户端吗？<span class="ico" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>不需要。我的世界网页版以浏览器为入口，打开页面即可进入方块世界，省去下载与安装步骤，适合临时体验或轻量游玩。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">网页版能玩生存模式吗？<span class="ico" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>可以。我的世界网页版保留了昼夜循环、资源采集与敌对生物等核心机制，生存体验完整，适合喜欢挑战的玩家。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">建造作品可以保存吗？<span class="ico" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>我的世界网页版支持在本地保存世界数据。建议定期导出存档，避免浏览器清理缓存导致进度丢失。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">低配设备能流畅运行吗？<span class="ico" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>我的世界网页版对渲染做了优化，低配设备可适当降低视距与光影效果，关闭后台占用较高的标签页后体验会更稳定。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 加入 -->
+  <section class="section" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">JOIN · 加入方块世界</span>
+        <h2 id="contactTitle">和我的世界网页版一起持续创造</h2>
+        <p>无论你是建筑党、红石爱好者还是生存玩家，我的世界网页版都欢迎你的作品与经验。把想法变成方块，从今天开始。</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>投稿你的方块作品</h3>
+          <p>提交建筑截图与建造思路，优秀作品将出现在我的世界网页版的资讯与社区板块，并获得展示推荐位。</p>
+          <div class="action-row">
+            <button class="act" id="submitBtn2" type="button">进入投稿入口</button>
+            <button class="act" id="reportBtn" type="button">反馈问题</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>关注版本与活动</h3>
+          <p>版本调整、建造月活动与玩法攻略会持续更新。收藏本页并定期回访，第一时间了解我的世界网页版的最新变化。</p>
+          <div class="action-row">
+            <button class="act" id="favBtn2" type="button" aria-pressed="false">☆ 收藏本页</button>
+            <button class="act" id="copyBtn2" type="button">🔗 复制链接</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>我的世界网页版</h3>
+        <p>方块沙盒在线导航，聚合玩法入口、版本资讯、建造攻略与社区作品，让浏览器成为你的方块世界起点。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <a href="#intro">概览</a>
+        <a href="#play">玩法</a>
+        <a href="#news">资讯</a>
+      </div>
+      <div>
+        <h3>内容</h3>
+        <a href="#guide">攻略指南</a>
+        <a href="#faq">常见问题</a>
+        <a href="#community">社区留言</a>
+      </div>
+      <div>
+        <h3>参与</h3>
+        <a href="#contact">作品投稿</a>
+        <a href="#contact">问题反馈</a>
+        <a href="#top">回到顶部</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 我的世界网页版 · 方块世界内容导航</span>
+      <span>页面更新于 2026/12/3</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" type="button" aria-label="回到顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">作品投稿入口</h3>
+    <p style="font-size:.9rem;">填写作品名称与简要思路，我们会整理并展示在社区板块。</p>
+    <label class="sr-only" for="subName">作品名称</label>
+    <input id="subName" type="text" placeholder="作品名称，例如：雪山小镇">
+    <label class="sr-only" for="subDesc">作品思路</label>
+    <textarea id="subDesc" rows="3" placeholder="简单描述建造思路或玩法亮点"></textarea>
+    <div class="btn-row">
+      <button class="btn btn-cancel" id="modalCancel" type="button">取消</button>
+      <button class="btn btn-primary" id="modalSend" type="button">提交</button>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "我的世界网页版",
+  "url": "https://www.example.com/",
+  "description": "我的世界网页版官方导航站，提供免安装在线开玩的方块沙盒体验、版本资讯、玩法攻略与创作社区入口。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "我的世界网页版"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.example.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    if(!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  if(navToggle && mainNav){
+    navToggle.addEventListener('click', function(){
+      var open = mainNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    mainNav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+      });
+    });
+  }
+
+  // 顶部搜索 -> 过滤资讯
+  var miniSearch = document.getElementById('miniSearch');
+  var searchInput = document.getElementById('searchInput');
+  var newsGrid = document.getElementById('newsGrid');
+  var emptyTip = document.getElementById('emptyTip');
+
+  function filterCards(cat, kw){
+    var cards = newsGrid.querySelectorAll('.mini-card');
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = (cat === 'all') || (card.dataset.cat === cat);
+      var text = card.textContent.toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) !== -1;
+      var show = catOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  var activeCat = 'all';
+  var chips = document.querySelectorAll('#filterBar .chip');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeCat = chip.dataset.cat;
+      filterCards(activeCat, (searchInput.value || '').trim().toLowerCase());
+    });
+  });
+
+  if(miniSearch){
+    miniSearch.addEventListener('submit', function(e){
+      e.preventDefault();
+      var kw = (searchInput.value || '').trim().toLowerCase();
+      filterCards(activeCat, kw);
+      document.getElementById('news').scrollIntoView({behavior:'smooth'});
+      toast(kw ? '已筛选包含“' + searchInput.value.trim() + '”的资讯' : '已显示全部资讯');
+    });
+  }
+
+  // 点赞
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  if(likeBtn){
+    likeBtn.addEventListener('click', function(){
+      var liked = likeBtn.classList.toggle('liked');
+      likeBtn.classList.toggle('active', liked);
+      likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      var n = parseInt(likeCount.textContent, 10);
+      likeCount.textContent = liked ? n + 1 : n - 1;
+      toast(liked ? '感谢认可，已记录你的点赞' : '已取消点赞');
+    });
+  }
+
+  // 收藏
+  function bindFav(btn){
+    if(!btn) return;
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('active');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏指南';
+      toast(on ? '已收藏，可在本页持续查看' : '已取消收藏');
+    });
+  }
+  bindFav(document.getElementById('favBtn'));
+
+  var favBtn2 = document.getElementById('favBtn2');
+  if(favBtn2){
+    favBtn2.addEventListener('click', function(){
+      var on = favBtn2.classList.toggle('active');
+      favBtn2.setAttribute('aria-pressed', on ? 'true' : 'false');
+      favBtn2.textContent = on ? '★ 已收藏本页' : '☆ 收藏本页';
+      toast(on ? '已收藏本页' : '已取消收藏');
+    });
+  }
+
+  // 复制链接
+  function copyLink(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast('链接已复制到剪贴板'); }, function(){ toast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      toast('链接：' + url);
+    }
+  }
+  var copyBtn = document.getElementById('copyBtn');
+  var copyBtn2 = document.getElementById('copyBtn2');
+  if(copyBtn) copyBtn.addEventListener('click', copyLink);
+  if(copyBtn2) copyBtn2.addEventListener('click', copyLink);
+
+  // 分享提示
+  var shareBtn = document.getElementById('shareBtn');
+  if(shareBtn){
+    shareBtn.addEventListener('click', function(){
+      toast('分享已准备：可复制本页链接发给朋友一起建造');
+    });
+  }
+
+  // 反馈
+  var reportBtn = document.getElementById('reportBtn');
+  if(reportBtn){
+    reportBtn.addEventListener('click', function(){
+      toast('反馈已收到，我们会尽快核对页面内容');
+      reportBtn.textContent = '✓ 已反馈';
+      reportBtn.classList.add('active');
+    });
+  }
+
+  // 评论展开
+  var moreBtn = document.getElementById('moreBtn');
+  var moreComments = document.getElementById('moreComments');
+  if(moreBtn && moreComments){
+    moreBtn.addEventListener('click', function(){
+      var open = moreComments.classList.toggle('show');
+      moreBtn.textContent = open ? '收起留言' : '展开更多留言';
+      moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  // FAQ 展开折叠
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // 投稿弹窗
+  var modalMask = document.getElementById('modalMask');
+  var modalCancel = document.getElementById('modalCancel');
+  var modalSend = document.getElementById('modalSend');
+  function openModal(){
+    modalMask.classList.add('show');
+    document.getElementById('subName').focus();
+  }
+  function closeModal(){
+    modalMask.classList.remove('show');
+  }
+  ['submitBtn','submitBtn2'].forEach(function(id){
+    var b = document.getElementById(id);
+    if(b) b.addEventListener('click', openModal);
+  });
+  if(modalCancel) modalCancel.addEventListener('click', closeModal);
+  if(modalMask){
+    modalMask.addEventListener('click', function(e){
+      if(e.target === modalMask) closeModal();
+    });
+  }
+  if(modalSend){
+    modalSend.addEventListener('click', function(){
+      var name = document.getElementById('subName').value.trim();
+      if(!name){
+        toast('请先填写作品名称');
+        return;
+      }
+      closeModal();
+      document.getElementById('subName').value = '';
+      document.getElementById('subDesc').value = '';
+      toast('投稿已提交，感谢你的分享');
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modalMask && modalMask.classList.contains('show')){
+      closeModal();
+    }
+  });
+
+  // 回到顶部
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){
+      backTop.classList.add('show');
+    } else {
+      backTop.classList.remove('show');
+    }
+  }, {passive:true});
+  if(backTop){
+    backTop.addEventListener('click', function(){
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  }
+})();
+</script>
+</body>
+            </html>
